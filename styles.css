@@ -6,7 +6,7 @@
   --bg:#000;--ink:#F3F1EC;--dim:#8A8883;--line:#222;
   --o:#FF4F12;--gold:#FFC93C;
   --d:"Archivo",Arial Black,sans-serif;--b:"Hanken Grotesk",system-ui,sans-serif;
-  --pad:clamp(1.1rem,3.4vw,3.2rem);
+  --pad:clamp(1.1rem,3.4vw,3.2rem);--padR:var(--pad);
   --out:cubic-bezier(.16,1,.3,1);--ease:cubic-bezier(.7,0,.2,1);
 }
 *{box-sizing:border-box}
@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--o);outline-offset:4px}
 .hot :focus-visible{outline-color:#000}
-.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.wrap{padding:0 var(--padR) 0 var(--pad);max-width:1600px;margin:0 auto}
 .fit{display:inline-block;white-space:nowrap;line-height:.82}
 .big,.mid,.pword,.fname,.p-name,.rw b,.life h3,.life .y,.pick button,.out h3,.sheet h3,.mark,.disc li,.q p,.go,.bar-cta,.rec footer b{font-family:var(--d);font-weight:900;font-stretch:110%;text-transform:uppercase}
 
@@ -57,7 +57,7 @@ body.leaving main,body.leaving .bar{opacity:0;transition:opacity .25s}
 .pin{position:relative;height:var(--h,230vh)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hero .stage{display:flex;flex-direction:column;justify-content:center}
-.hname{margin:0;font:800 10rem/.8 "Big Shoulders",Impact,sans-serif;text-transform:uppercase;display:flex;flex-direction:column;align-items:stretch;padding:0 var(--pad);position:relative;z-index:2}
+.hname{margin:0;font:800 10rem/.8 "Big Shoulders",Impact,sans-serif;text-transform:uppercase;display:flex;flex-direction:column;align-items:stretch;padding:0 var(--padR);position:relative;z-index:2}
 .hname .row{display:block;will-change:transform}
 .hname .r2{text-align:right}
 .mask{overflow:hidden;padding:.02em 0 .04em;line-height:.8}
@@ -273,7 +273,7 @@ html[lang="de"] .ev.now .k::after{content:"Jetzt"}
 .fmeta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.1rem 0;font-size:.88rem;color:var(--dim)}
 .fmeta b{font-weight:400;margin-left:.5rem;font-variant-numeric:tabular-nums}
 .fmeta a:hover{color:var(--o)}
-.fname{margin:clamp(1rem,4vh,3rem) 0 0;padding:0 var(--pad);font-size:10rem;line-height:.8;color:var(--o);transform:translateY(16%)}
+.fname{margin:clamp(1rem,4vh,3rem) 0 0;padding:0 var(--padR);font-size:10rem;line-height:.8;color:var(--o);transform:translateY(16%)}
 
 /* ---------- project sheet ---------- */
 .sheet{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--o);color:#000;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -289,7 +289,7 @@ html[lang="de"] .ev.now .k::after{content:"Jetzt"}
 @keyframes shDim{from{background:rgba(0,0,0,0)}}
 @keyframes shUndim{to{background:rgba(0,0,0,0)}}
 @keyframes shItem{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
-.sheet-in{max-width:1100px;margin:0 auto;padding:clamp(4rem,10vh,7rem) var(--pad) 4rem}
+.sheet-in{max-width:1100px;margin:0 auto;padding:clamp(4rem,10vh,7rem) var(--padR) 4rem var(--pad)}
 .x{position:fixed;top:1rem;right:var(--pad);height:2.8rem;padding:0 1.2rem;background:#000;color:var(--o);font-weight:700;font-size:.9rem;z-index:2}
 .x:hover{background:#fff;color:#000}
 .sh-meta{margin:0 0 1rem;font-weight:700;font-size:.9rem;display:flex;gap:1.2rem}
@@ -445,11 +445,24 @@ html.scrub .tool-card{will-change:transform}
 .rl-t{position:absolute;right:calc(100% + .7rem);top:50%;transform:translate(.4rem,-50%);background:#000;color:var(--ink);border:1px solid #2e2e2e;font:700 .82rem/1 var(--b);white-space:nowrap;padding:.5rem .7rem;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s,transform .25s var(--out)}
 .rl:hover .rl-t,.rl:focus-visible .rl-t,.rl.say .rl-t{opacity:1;transform:translate(0,-50%)}
 .rl.say .rl-t{background:var(--o);color:#000;border-color:var(--o)}
+/* timeline years fade out before they reach the rail */
+@media (min-width:761px){.tmask{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 9rem),transparent calc(100% - 5rem));mask-image:linear-gradient(90deg,#000 calc(100% - 9rem),transparent calc(100% - 5rem))}}
+@media (max-width:760px){.tmask{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent calc(100% - 1rem));mask-image:linear-gradient(90deg,#000 calc(100% - 2.6rem),transparent calc(100% - 1rem))}}
+.rl-tab{display:none}
 @media (max-width:760px){
-  .rail{right:0;gap:.15rem;padding:.35rem .25rem .35rem .3rem;border-right:0;border-radius:1rem 0 0 1rem;background:rgba(0,0,0,.9)}
+  /* phones: a slim tab narrower than the page margin; tap to slide the links out */
+  .rail{right:0;gap:.15rem;padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .rl-tab{display:grid;place-items:center;width:.95rem;height:3.4rem;padding:0;border:0;border-radius:.6rem 0 0 .6rem;background:var(--o);color:#000;cursor:pointer;box-shadow:-2px 0 10px rgba(0,0,0,.25)}
+  .rl-tab svg{width:.7rem;height:.7rem}
+  .rail .rl{display:none}
+  .rail.open{gap:.15rem;padding:.35rem .25rem .35rem .3rem;border:1px solid #2e2e2e;border-right:0;border-radius:1rem 0 0 1rem;background:rgba(0,0,0,.92);animation:rlOpen .3s var(--out)}
+  .rail.open .rl-tab{display:none}
+  .rail.open .rl{display:grid}
   .rl{width:2.05rem;height:2.15rem}
   .rl svg{width:1rem;height:1rem}
+  html.light .rail:not(.open){background:none;border:0}
 }
+@keyframes rlOpen{from{opacity:0;transform:translate(1rem,-50%)}}
 @media (prefers-reduced-motion:reduce){.rail{animation:none}}
 @media (max-width:520px){.f-email{font-size:min(1.15rem,4.6vw)}}
 
@@ -514,3 +527,6 @@ html.light .rail{background:rgba(255,255,255,.92);border-color:var(--line)}
 html.light .rl-t{background:#fff;color:#121212;border-color:var(--line)}
 html.light .rl.say .rl-t{background:var(--o);color:#000;border-color:var(--o)}
 @media (max-width:760px){html.light .rail{background:rgba(255,255,255,.95)}}
+
+/* keep the right edge clear for the quick-links rail */
+@media (min-width:761px){:root{--padR:max(var(--pad),5.4rem)}}

@@ -95,7 +95,7 @@
 <link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=73">
+<link rel="stylesheet" href="styles.css?v=74">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FF4F12'/%3E%3Ctext x='16' y='24' font-family='Arial Black' font-size='19' text-anchor='middle' fill='%23000'%3EK%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -107,7 +107,8 @@
 </header>
 
 <!-- QUICK LINKS: always on screen, right edge, vertically centred -->
-<nav class="rail" aria-label="Contact and CV" data-de-aria="Kontakt und Lebenslauf">
+<nav id="rail" class="rail" aria-label="Contact and CV" data-de-aria="Kontakt und Lebenslauf">
+  <button type="button" class="rl-tab" id="rlTab" aria-expanded="false" aria-controls="rail" aria-label="Show LinkedIn, CV and email" data-de-aria="LinkedIn, Lebenslauf und E-Mail zeigen"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M6.5 1.5 3 5l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <a class="rl" href="https://www.linkedin.com/in/deshal001/" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-de-aria="LinkedIn-Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.5h.06c.53-1 1.83-1.8 3.77-1.8 4.03 0 4.37 2.4 4.37 5.5v5.8h-4v-5.1c0-1.25-.02-2.86-1.75-2.86-1.75 0-2.02 1.36-2.02 2.77v5.19h-4z"/></svg><span class="rl-t">LinkedIn</span></a>
   <a class="rl" href="assets/Kavindu_Deshal_Hembadura_CV.pdf" target="_blank" rel="noopener" aria-label="Open CV (PDF)" data-de-aria="Lebenslauf öffnen (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 2.8h8.2L19 7.6v13.6H6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14 3v5h5M9 12.5h7M9 16.5h5"/></svg><span class="rl-t" data-de="Lebenslauf">CV</span></a>
   <a class="rl" id="rlMail" href="mailto:kavindudeshal2@gmail.com" aria-label="Email kavindudeshal2@gmail.com" data-de-aria="E-Mail an kavindudeshal2@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span class="rl-t" id="rlMailT" data-de="E-Mail">Email</span></a>
@@ -174,7 +175,7 @@
 <section class="pin tl wave" id="timeline">
   <div class="stage">
     <div class="wrap"><p class="say"><i aria-hidden="true">KH</i><span data-de="Wie bin ich hierher gekommen? Ein Jahr nach dem anderen.">How did I get here? One year at a time.</span></p><div class="head"><h2 class="mid rise" data-de="Zeitleiste eines Lebens">Timeline of a life</h2><p class="tl-n"><b id="tlNow">2026</b></p></div></div>
-    <div class="ttrack" id="life"></div>
+    <div class="tmask"><div class="ttrack" id="life"></div></div>
     <div class="wrap"><div class="tl-bar"><i id="tlBar"></i></div></div>
   </div>
 </section>
@@ -305,7 +306,7 @@
 
 <div class="cur" id="cur" aria-hidden="true"><i class="cur-dot"></i><i class="cur-ring"><span id="curT"></span></i></div>
 <p class="toast" id="toast" role="status"></p>
-<script src="assets/lenis.min.js?v=73"></script>
-<script src="app.js?v=73"></script>
+<script src="assets/lenis.min.js?v=74"></script>
+<script src="app.js?v=74"></script>
 </body>
 </html>

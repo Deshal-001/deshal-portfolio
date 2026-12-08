@@ -821,6 +821,16 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduced) {
   });
 })();
 
+/* ================= rail tab on phones ================= */
+(() => { const rail = $("#rail"), tab = $("#rlTab"); if (!rail || !tab) return; let tm = 0, y0 = 0;
+  const close = () => { if (!rail.classList.contains("open")) return; rail.classList.remove("open"); tab.setAttribute("aria-expanded", "false"); clearTimeout(tm); };
+  tab.addEventListener("click", (e) => { e.stopPropagation(); rail.classList.add("open"); tab.setAttribute("aria-expanded", "true"); y0 = scrollY;
+    const first = rail.querySelector(".rl"); if (first) first.focus({ preventScroll: true });
+    clearTimeout(tm); tm = setTimeout(close, 6000); });
+  addEventListener("scroll", () => { if (Math.abs(scrollY - y0) > 40) close(); }, { passive: true });
+  document.addEventListener("click", (e) => { if (!rail.contains(e.target)) close(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") close(); }); })();
+
 /* ================= light / dark theme ================= */
 /* the choice is remembered; the inline script in <head> applies it before the first paint */
 (() => {
