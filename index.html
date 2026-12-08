@@ -94,7 +94,7 @@
 <link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=69">
+<link rel="stylesheet" href="styles.css?v=70">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FF4F12'/%3E%3Ctext x='16' y='24' font-family='Arial Black' font-size='19' text-anchor='middle' fill='%23000'%3EK%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -242,7 +242,16 @@
         <h3 id="fTitle"></h3>
         <p id="fDesc"></p>
         <div class="fgrid"><ul id="fGet"></ul><p class="fstack" id="fStack"></p></div>
-        <a class="go" id="fGo" href="mailto:kavindudeshal2@gmail.com" data-de="Loslegen">Start building</a>
+        <a class="go" id="fGo" href="mailto:kavindudeshal2@gmail.com" aria-expanded="false" aria-controls="fSend" data-de="Loslegen">Start building</a>
+        <div class="send" id="fSend" hidden>
+          <p class="send-h" data-de="Wie möchtest du schreiben? Die Nachricht ist schon vorbereitet.">How do you want to write? The message is ready for you.</p>
+          <div class="send-row">
+            <a class="sb" id="sMail" href="mailto:kavindudeshal2@gmail.com" data-de="E-Mail-App">Email app</a>
+            <a class="sb" id="sGmail" href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a>
+            <a class="sb" id="sOutlook" href="https://outlook.live.com/" target="_blank" rel="noopener">Outlook</a>
+            <button type="button" class="sb" id="sCopy" data-de="Adresse kopieren">Copy address</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -286,7 +295,7 @@
 
 <div class="cur" id="cur" aria-hidden="true"><i class="cur-dot"></i><i class="cur-ring"><span id="curT"></span></i></div>
 <p class="toast" id="toast" role="status"></p>
-<script src="assets/lenis.min.js?v=69"></script>
-<script src="app.js?v=69"></script>
+<script src="assets/lenis.min.js?v=70"></script>
+<script src="app.js?v=70"></script>
 </body>
 </html>

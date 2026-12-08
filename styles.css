@@ -237,6 +237,14 @@ html[lang="de"] .ev.now .k::after{content:"Jetzt"}
 @keyframes fade{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
 .go{display:inline-flex;align-items:center;height:3.8rem;padding:0 1.8rem;background:var(--o);color:#000;font-size:1.05rem;letter-spacing:.02em;transition:background .2s}
 .go:hover{background:#fff}
+.go[aria-expanded="true"]{background:#fff}
+.send{margin-top:1rem;max-width:34rem}
+.send.in{animation:fade .45s var(--out) both}
+.send-h{margin:0 0 .7rem;font-size:.95rem;color:#bdbbb5}
+.send-row{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:.5rem}
+.sb{display:inline-flex;align-items:center;justify-content:center;height:3rem;padding:0 1.15rem;border:1.5px solid #3a3a3a;font-weight:700;font-size:.95rem;color:var(--ink);transition:background .2s,border-color .2s,color .2s}
+.sb:hover{background:var(--o);border-color:var(--o);color:#000}
+@media (max-width:520px){.send-row{grid-template-columns:1fr 1fr}}
 .links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.4rem}
 .lk{height:3rem;padding:0 1.3rem;border:2px solid #000;display:inline-flex;align-items:center;font-weight:700;font-size:.92rem;transition:background .2s,color .2s}
 .lk:hover{background:#000;color:var(--o)}

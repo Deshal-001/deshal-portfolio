@@ -830,12 +830,31 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduced) {
     $("#fGet").innerHTML = f.get.map(x => `<li>${esc(x)}</li>`).join("");
     $("#fStack").textContent = f.stack.join(" / ");
     const label = tabs.find(t => t.dataset.k === k).textContent;
-    go.href = DE
-      ? `mailto:kavindudeshal2@gmail.com?subject=${encodeURIComponent("Lass uns bauen: " + label)}&body=${encodeURIComponent("Hallo Kavindu,\n\nich möchte gern Folgendes bauen: " + label + ".\n\nDie Idee:\n")}`
-      : `mailto:kavindudeshal2@gmail.com?subject=${encodeURIComponent("Let's build: " + label)}&body=${encodeURIComponent("Hi Kavindu,\n\nI'd like to build: " + label.toLowerCase() + ".\n\nThe idea:\n")}`;
+    // the same ready-written message for every way of sending it
+    const to = "kavindudeshal2@gmail.com";
+    const sub = DE ? "Lass uns bauen: " + label : "Let's build: " + label;
+    const body = DE ? "Hallo Kavindu,\n\nich möchte gern Folgendes bauen: " + label + ".\n\nDie Idee:\n" : "Hi Kavindu,\n\nI'd like to build: " + label.toLowerCase() + ".\n\nThe idea:\n";
+    const e = encodeURIComponent;
+    go.href = $("#sMail").href = `mailto:${to}?subject=${e(sub)}&body=${e(body)}`;
+    $("#sGmail").href = `https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${e(sub)}&body=${e(body)}`;
+    $("#sOutlook").href = `https://outlook.live.com/mail/0/deeplink/compose?to=${e(to)}&subject=${e(sub)}&body=${e(body)}`;
   }
   tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.k)));
   show("mobile");
+  // "Start building" opens the ways to send it: an email link alone does nothing when no mail app is set up
+  const send = $("#fSend");
+  go.addEventListener("click", ev => {
+    ev.preventDefault();
+    const open = send.hidden;
+    send.hidden = !open; go.setAttribute("aria-expanded", String(open));
+    if (open) { send.classList.remove("in"); void send.offsetWidth; send.classList.add("in"); }
+  });
+  $("#sCopy").addEventListener("click", async () => {
+    const b = $("#sCopy"), was = b.textContent;
+    try { await navigator.clipboard.writeText("kavindudeshal2@gmail.com"); b.textContent = tr("Copied", "Kopiert"); }
+    catch (err) { b.textContent = "kavindudeshal2@gmail.com"; }
+    setTimeout(() => b.textContent = was, 2200);
+  });
 })();
 
 /* ================= small things ================= */
