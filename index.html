@@ -13,6 +13,7 @@
 <link rel="alternate" hreflang="de" href="https://deshal.me/?lang=de">
 <link rel="alternate" hreflang="x-default" href="https://deshal.me/">
 <meta name="theme-color" content="#000000">
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.classList.add("light");document.querySelector('meta[name="theme-color"]').content="#ffffff"}}catch(e){}</script>
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Kavindu Deshal Hembadura">
 <meta property="og:url" content="https://deshal.me/">
@@ -94,16 +95,23 @@
 <link rel="preload" href="assets/fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=70">
+<link rel="stylesheet" href="styles.css?v=73">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FF4F12'/%3E%3Ctext x='16' y='24' font-family='Arial Black' font-size='19' text-anchor='middle' fill='%23000'%3EK%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 
 <header class="bar">
   <a class="mark" href="#top" aria-label="Back to the top" data-de-aria="Zurück nach oben">KH</a>
-  <div class="bar-r"><button type="button" class="lang" id="lang" data-c="DE" aria-label="Auf Deutsch lesen" data-de-aria="Read in English" lang="de" data-de="EN">DE</button><a class="bar-cta" href="#contact" data-de="Projekt starten">Let's build</a></div>
+  <div class="bar-r"><button type="button" class="theme" id="theme" aria-label="Switch to light theme" data-c="Light"><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg></button><button type="button" class="lang" id="lang" data-c="DE" aria-label="Auf Deutsch lesen" data-de-aria="Read in English" lang="de" data-de="EN">DE</button><a class="bar-cta" href="#contact" data-de="Projekt starten">Let's build</a></div>
   <i class="prog" id="prog"></i>
 </header>
+
+<!-- QUICK LINKS: always on screen, right edge, vertically centred -->
+<nav class="rail" aria-label="Contact and CV" data-de-aria="Kontakt und Lebenslauf">
+  <a class="rl" href="https://www.linkedin.com/in/deshal001/" target="_blank" rel="noopener" aria-label="LinkedIn profile" data-de-aria="LinkedIn-Profil"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.5h.06c.53-1 1.83-1.8 3.77-1.8 4.03 0 4.37 2.4 4.37 5.5v5.8h-4v-5.1c0-1.25-.02-2.86-1.75-2.86-1.75 0-2.02 1.36-2.02 2.77v5.19h-4z"/></svg><span class="rl-t">LinkedIn</span></a>
+  <a class="rl" href="assets/Kavindu_Deshal_Hembadura_CV.pdf" target="_blank" rel="noopener" aria-label="Open CV (PDF)" data-de-aria="Lebenslauf öffnen (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 2.8h8.2L19 7.6v13.6H6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14 3v5h5M9 12.5h7M9 16.5h5"/></svg><span class="rl-t" data-de="Lebenslauf">CV</span></a>
+  <a class="rl" id="rlMail" href="mailto:kavindudeshal2@gmail.com" aria-label="Email kavindudeshal2@gmail.com" data-de-aria="E-Mail an kavindudeshal2@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span class="rl-t" id="rlMailT" data-de="E-Mail">Email</span></a>
+</nav>
 
 <canvas class="ski" id="ski" aria-hidden="true"></canvas>
 
@@ -261,8 +269,10 @@
   <div class="wrap">
     <div class="f-top reveal">
       <p class="f-lab" data-de="Immer noch da? Dann lass uns reden.">Still here? Then let's talk.</p>
-      <a class="f-email" href="mailto:kavindudeshal2@gmail.com" data-c="Write">kavindudeshal2@gmail.com</a>
-      <button type="button" class="f-copy" id="copyEmail" data-c="Copy" data-de="Kopieren">Copy</button>
+      <div class="f-line">
+        <a class="f-email" href="mailto:kavindudeshal2@gmail.com" data-c="Write">kavindudeshal2@gmail.com</a>
+        <button type="button" class="f-copy" id="copyEmail" data-c="Copy" aria-label="Copy email address" data-de-aria="E-Mail-Adresse kopieren"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
     </div>
     <nav class="f-grid reveal" aria-label="Links">
       <a href="https://www.linkedin.com/in/deshal001/" target="_blank" rel="noopener"><small>01</small>LinkedIn</a>
@@ -295,7 +305,7 @@
 
 <div class="cur" id="cur" aria-hidden="true"><i class="cur-dot"></i><i class="cur-ring"><span id="curT"></span></i></div>
 <p class="toast" id="toast" role="status"></p>
-<script src="assets/lenis.min.js?v=70"></script>
-<script src="app.js?v=70"></script>
+<script src="assets/lenis.min.js?v=73"></script>
+<script src="app.js?v=73"></script>
 </body>
 </html>

@@ -250,17 +250,7 @@ $("#projects").addEventListener("click", e => { const b = e.target.closest("[dat
 $("#shClose").addEventListener("click", requestClose);
 
 /* ================= fit text ================= */
-function fitEmail() {
-  // the footer email always fits on one line, at any screen width
-  const e = $(".f-email"); if (!e) return;
-  const box = e.parentNode, cs = getComputedStyle(box);
-  const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (innerWidth < 821 ? 0 : $(".f-copy").offsetWidth + 32);
-  e.style.fontSize = "100px";
-  const w = e.scrollWidth;
-  e.style.fontSize = Math.min(64, Math.floor(100 * avail / w * .97)) + "px";
-}
 function fit() {
-  fitEmail();
   $$(".fit").forEach(el => {
     const box = el.closest(".hname, .pword, .fname");
     const cs = getComputedStyle(box);
@@ -452,7 +442,7 @@ waves.forEach(sec => {
 });
 function capColours() {
   waves.forEach(sec => {
-    let prev = sec.previousElementSibling, bg = "rgb(0, 0, 0)";
+    let prev = sec.previousElementSibling, bg = getComputedStyle(document.body).backgroundColor;
     while (prev && (prev.hidden || getComputedStyle(prev).display === "none")) prev = prev.previousElementSibling;
     if (!prev && sec.tagName === "FOOTER") prev = $("main > section:last-of-type");
     if (prev) { const c = getComputedStyle(prev).backgroundColor; if (c && c !== "rgba(0, 0, 0, 0)") bg = c; }
@@ -818,6 +808,41 @@ if (matchMedia("(hover:hover) and (pointer:fine)").matches && !reduced) {
     requestAnimationFrame(loop);
   })();
 }
+
+/* ================= quick links rail ================= */
+/* the email button copies the address as well as opening the mail app: an email link alone does nothing
+   on computers with no mail app set up, so the visitor always leaves with the address */
+(() => {
+  const a = $("#rlMail"), t = $("#rlMailT"); if (!a) return;
+  const label = t.textContent; let tm = 0;
+  a.addEventListener("click", () => {
+    const done = () => { a.classList.add("say"); t.textContent = tr("Address copied", "Adresse kopiert"); clearTimeout(tm); tm = setTimeout(() => { a.classList.remove("say"); t.textContent = label; }, 2400); };
+    try { navigator.clipboard.writeText("kavindudeshal2@gmail.com").then(done, () => {}); } catch (e) {}
+  });
+})();
+
+/* ================= light / dark theme ================= */
+/* the choice is remembered; the inline script in <head> applies it before the first paint */
+(() => {
+  const btn = $("#theme"); if (!btn) return;
+  const meta = $('meta[name="theme-color"]');
+  const label = () => {
+    const light = document.documentElement.classList.contains("light");
+    btn.setAttribute("aria-label", light ? tr("Switch to dark theme", "Zum dunklen Design wechseln") : tr("Switch to light theme", "Zum hellen Design wechseln"));
+    btn.dataset.c = light ? tr("Dark", "Dunkel") : tr("Light", "Hell");
+    if (meta) meta.content = light ? "#ffffff" : "#000000";
+  };
+  label();
+  btn.addEventListener("click", () => {
+    const root = document.documentElement;
+    root.classList.add("theming");
+    const light = root.classList.toggle("light");
+    try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+    label(); capColours(); frame();
+    // the section colours fade for .35s: read the curved edges' colours again once they have settled
+    setTimeout(() => { root.classList.remove("theming"); capColours(); frame(); }, 450);
+  });
+})();
 
 /* ================= build console ================= */
 (function () {
